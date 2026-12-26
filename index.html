@@ -57,11 +57,11 @@ async function downloadApk(){
  prog.style.display='block';msg.textContent='Download ho raha hai, ruko...';
  try{
   let parts=[];
-  for(let i=1;i<=6;i++){
-   const r=await fetch('apk/part'+i+'.txt');
+  for(let i=1;i<=18;i++){
+   const r=await fetch('apk/p'+i+'.txt');
    if(!r.ok) throw new Error('part'+i);
    parts.push(await r.text());
-   bar.style.width=(i/6*90)+'%';
+   bar.style.width=(i/18*90)+'%';
   }
   const b64=parts.join('');parts=null;
   const bin=atob(b64);const bytes=new Uint8Array(bin.length);
